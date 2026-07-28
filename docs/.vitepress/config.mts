@@ -30,6 +30,7 @@ export default defineConfig({
         text: "关于本书",
         items: [
           { text: "Book Charter", link: "/about/book-charter" },
+          { text: "章节交付标准", link: "/about/chapter-quality-standard" },
           { text: "全书设计规划", link: "/design/book-plan" }
         ]
       },

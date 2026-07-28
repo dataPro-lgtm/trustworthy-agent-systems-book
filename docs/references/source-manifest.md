@@ -22,7 +22,7 @@
 | 项目 | 版本/提交 | 等级 | 用途 | 状态 |
 |---|---|---:|---|---|
 | 原书固定提交 | [`e525957b4f99acfb9f57317f62f333760c48a92b`](https://github.com/openclaw/openclaw/commit/e525957b4f99acfb9f57317f62f333760c48a92b) | A | 复核原书源码引用 | 已核对 |
-| 当前主线 | [`5723d36b46a808f6bc5bf53ff2703c2fcfeb731e`](https://github.com/openclaw/openclaw/commit/5723d36b46a808f6bc5bf53ff2703c2fcfeb731e) | A | 2026-07-28 兼容性基线 | 已核对 |
+| 当前主线 | [`1153ef4c4de1d8390ef62f0c9a8d980a8eac18c5`](https://github.com/openclaw/openclaw/commit/1153ef4c4de1d8390ef62f0c9a8d980a8eac18c5) | A | 2026-07-28 兼容性基线 | 已核对 |
 | Gateway Architecture | [官方文档](https://docs.openclaw.ai/concepts/architecture) | B | 控制面、协议和运行模型 | 已核对 |
 | Gateway Security | [官方文档](https://docs.openclaw.ai/gateway/security) | B | 单可信操作者边界和安全假设 | 已核对 |
 | Multiple Gateways | [官方文档](https://docs.openclaw.ai/gateway/multiple-gateways) | B | 多 Gateway 的隔离要求 | 已核对 |
@@ -100,9 +100,13 @@
 
 | 实验 | 证据标签 | 当前状态 |
 |---|---|---|
-| Chapter 2：计划哈希绑定审批 | `[LAB]` | 待运行 |
-| Chapter 2：幂等重试只产生一次副作用 | `[LAB]` | 待运行 |
-| Chapter 2：审批后参数篡改被拒绝 | `[LAB]` | 待运行 |
+| Chapter 2：计划哈希绑定审批 | `[LAB]` | Docker 实测通过 |
+| Chapter 2：幂等重试只产生一次副作用 | `[LAB]` | Docker 实测通过 |
+| Chapter 2：审批后参数篡改被拒绝 | `[LAB]` | Docker 实测通过 |
+| Chapter 2：authority epoch 改变后提交被拒绝 | `[LAB]` | Docker 实测通过 |
+| Chapter 2：缺少提交时权限上下文时 fail closed | `[LAB]` | Docker 实测通过 |
+| Chapter 2：下游成功、本地提交前崩溃后安全恢复 | `[LAB]` | Docker 故障注入通过 |
+| Chapter 2：同 operation ID 异参冲突 | `[LAB]` | Docker 实测通过 |
 
 实验运行后必须记录：
 
@@ -113,7 +117,21 @@
 - 通过/失败
 - 未验证项
 
-## 8. 刷新节奏
+## 8. 第 2 章专项证据
+
+| 来源 | 等级 | 支持的结论 | 限制 |
+|---|---:|---|---|
+| [RFC 8785 JSON Canonicalization](https://www.rfc-editor.org/rfc/rfc8785.html) | A | 跨实现 JSON 规范化 | 实验只实现简化递归排序 |
+| [RFC 9110 HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) | A | HTTP 方法的幂等语义 | 不提供业务级 exactly-once |
+| [Idempotency-Key draft-07](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/07/) | C | 幂等请求头设计参考 | 截至基线日已过期归档，不是正式标准 |
+| [AWS safe retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | B | caller request ID、迟到请求、同键异参 | 厂商工程实践 |
+| [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) | B | 本地事务与消息发布双写 | 消费者仍需幂等 |
+| [Temporal Architecture](https://github.com/temporalio/temporal/blob/main/docs/architecture/README.md) | B | 持久化执行与 Activity 重试边界 | 不是业务 exactly-once 保证 |
+| [OPA Decision Logs](https://www.openpolicyagent.org/docs/management-decision-logs) | B | 决策 ID、策略版本和输入输出证据 | 需自行设计保留与脱敏 |
+| [Zanzibar](https://www.usenix.org/conference/atc19/presentation/pang) | B | 授权变化的因果顺序和外部一致性 | 大规模关系授权场景 |
+| [Temporary Authority, Permanent Effects](https://arxiv.org/abs/2607.10487) | C | commit-time authorization 失效模式 | 新近预印本和受控压力测试，不代表行业发生率 |
+
+## 9. 刷新节奏
 
 - 每章开写前：复核相关标准和源码。
 - 每四周：刷新 Current Compatibility SHA。
@@ -121,7 +139,7 @@
 - 出版冻结前：冻结正式 Book Baseline。
 - 出版后：兼容性网站记录 drift，不静默修改书中结论。
 
-## 9. 已知待决问题
+## 10. 已知待决问题
 
 1. MCP 2026-07-28 RC 的最终版状态。
 2. OpenClaw 书稿固定提交的最终选择。
