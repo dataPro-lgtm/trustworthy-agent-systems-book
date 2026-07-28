@@ -1,0 +1,21 @@
+flowchart TB
+    accTitle: 三套状态机在提交边界汇合
+    accDescr: 语义账本、权限账本和动作账本分别回答想做什么、能否做和是否做过，三者在提交守卫处共同决定是否允许外部副作用。
+
+    U["用户请求<br/><b>退还订单 O-2026-042 的 100 元</b>"]
+    L["<b>三本账各自维护权威事实</b><br/><br/>Semantic Ledger　想做什么：意图 → 结构化计划 v7 → planDigest<br/><br/>Authority Ledger　现在能不能做：subject + actor + scope + resource + expiry<br/><br/>Action Ledger　到底做没做：operationId + key + fingerprint + state"]
+    G{"提交守卫 / Commit Guard<br/><b>计划有效 ∧ 授权新鲜 ∧ 动作可提交</b>"}
+    E["确定性执行器"]
+    R["拒绝 / 重规划 / 对账"]
+    T["退款服务<br/>真实世界副作用"]
+
+    U --> L --> G
+    G -->|"全部不变量成立"| E --> T
+    G -->|"任一不成立"| R
+
+    classDef semantic fill:#E8F3F1,stroke:#2F7D73,color:#163330;
+    classDef action fill:#FFF4DD,stroke:#B37A1F,color:#4A3712;
+    classDef guard fill:#FCE8E6,stroke:#B4443C,color:#4A211D,stroke-width:2px;
+    class U,L semantic;
+    class T action;
+    class G guard;

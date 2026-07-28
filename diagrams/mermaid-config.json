@@ -1,0 +1,42 @@
+{
+  "theme": "base",
+  "fontFamily": "Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif",
+  "themeVariables": {
+    "primaryColor": "#E8F3F1",
+    "primaryTextColor": "#163330",
+    "primaryBorderColor": "#2F7D73",
+    "secondaryColor": "#EEF2F7",
+    "secondaryTextColor": "#263442",
+    "secondaryBorderColor": "#62758A",
+    "tertiaryColor": "#FFF4DD",
+    "tertiaryTextColor": "#4A3712",
+    "tertiaryBorderColor": "#B37A1F",
+    "lineColor": "#52606D",
+    "noteBkgColor": "#FFF8E8",
+    "noteTextColor": "#4A3712",
+    "noteBorderColor": "#C9973D",
+    "actorBkg": "#F5F7FA",
+    "actorBorder": "#62758A",
+    "actorTextColor": "#263442",
+    "signalColor": "#52606D",
+    "signalTextColor": "#263442",
+    "labelBoxBkgColor": "#FFFFFF",
+    "labelBoxBorderColor": "#98A6B3",
+    "labelTextColor": "#263442",
+    "loopTextColor": "#263442"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "htmlLabels": true,
+    "nodeSpacing": 42,
+    "rankSpacing": 56
+  },
+  "sequence": {
+    "diagramMarginX": 32,
+    "diagramMarginY": 24,
+    "actorMargin": 56,
+    "messageMargin": 32,
+    "mirrorActors": false,
+    "useMaxWidth": true
+  }
+}

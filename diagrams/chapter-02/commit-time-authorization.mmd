@@ -1,0 +1,29 @@
+flowchart TB
+    accTitle: 从计划到提交的授权闭环
+    accDescr: Agent 生成结构化计划，策略内核校验并请求人工批准；等待期间状态可能变化，提交守卫在执行前重新验证批准版本、授权新鲜度和幂等记录。
+
+    P["① 概率型规划器<br/>提出结构化候选计划 v7"]
+    V["② 策略内核校验<br/>schema • 金额 • resource • scope"]
+    A["③ Authority Ledger<br/>写入 pending(planDigest, actor, resource, expiry)"]
+    H["④ 人工审批<br/>查看结构化执行对象，签发 allow-once witness"]
+    W["等待窗口<br/>授权撤销 • 策略升级 • 资源变化 • 重新规划"]
+    G{"⑤ Commit Guard<br/>提交前读取最新事实"}
+    C["fresh<br/>bound<br/>causally prior<br/>eligible"]
+    L["⑥ Action Ledger<br/>prepare(operationId, key, requestFingerprint)"]
+    T["⑦ 退款服务<br/>execute(params, idempotencyKey)"]
+    M["⑧ Action Ledger<br/>commit(downstream receipt)"]
+    R["拒绝提交<br/>重新授权 / 重规划 / 对账"]
+
+    P --> V --> A --> H --> W --> G
+    G -->|"全部成立"| C --> L --> T --> M
+    G -->|"任一失效"| R
+
+    classDef step fill:#E8F3F1,stroke:#2F7D73,color:#163330;
+    classDef authority fill:#EEF2F7,stroke:#62758A,color:#263442;
+    classDef wait fill:#FFF4DD,stroke:#B37A1F,color:#4A3712;
+    classDef guard fill:#FCE8E6,stroke:#B4443C,color:#4A211D,stroke-width:2px;
+    class P,V,L,T,M step;
+    class A,H,C authority;
+    class W wait;
+    class G guard;
+    class R guard;

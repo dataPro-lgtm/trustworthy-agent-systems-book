@@ -1,0 +1,28 @@
+flowchart TB
+    accTitle: 一次外部写操作的崩溃窗口
+    accDescr: 从本地准备到外部副作用再到本地确认存在多个崩溃窗口，最危险的是外部操作已经成功而本地仍停留在 prepared 状态。
+
+    A["① Action Ledger 写入 prepared"]
+    W1["窗口 A：尚未调用下游"]
+    B["② 发送请求，携带 idempotency key"]
+    W2["窗口 B：请求已发出，结果未知"]
+    C["③ 下游副作用已提交"]
+    W3["窗口 C：本地尚未 commit"]
+    D["④ Action Ledger 写入 committed + receipt"]
+    W4["窗口 D：响应尚未返回"]
+    E["⑤ 返回调用结果"]
+
+    A --> W1 --> B --> W2 --> C --> W3 --> D --> W4 --> E
+    W1 -.-> R1["恢复：使用同一 key 安全发起"]
+    W2 -.-> R2["恢复：先查询或对账，不能猜"]
+    W3 -.-> R3["恢复：同 key 重放，或按业务键查询"]
+    W4 -.-> R4["恢复：直接返回已提交结果"]
+
+    classDef step fill:#E8F3F1,stroke:#2F7D73,color:#163330;
+    classDef danger fill:#FCE8E6,stroke:#B4443C,color:#4A211D,stroke-width:2px;
+    classDef warn fill:#FFF4DD,stroke:#B37A1F,color:#4A3712;
+    classDef recovery fill:#EEF2F7,stroke:#62758A,color:#263442;
+    class A,B,C,D,E step;
+    class W2,W3 danger;
+    class W1,W4 warn;
+    class R1,R2,R3,R4 recovery;
