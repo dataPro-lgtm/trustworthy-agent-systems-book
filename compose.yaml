@@ -1,0 +1,13 @@
+name: trustworthy-agent-systems-book
+
+services:
+  book:
+    image: node:24-alpine
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - book_node_modules:/workspace/node_modules
+    command: ["sh", "-lc", "npm ci && npm run docs:build"]
+
+volumes:
+  book_node_modules:
